@@ -86,7 +86,12 @@ repeat runs:
 
 Dev total: 68/100 (ex1 4 points + 8 per practice case at bar 0.4).
 Leave-one-snapshot-out cross-validation of the same procedure: 72/96 on the
-12 practice snapshots at bar 0.4, 11/12 at bar 0.2.
+12 practice snapshots at bar 0.4, 12/12 at bar 0.2. The same 68/100 is
+confirmed by the kit's own grader (`node cli/makefun.mjs grade-local --kit .
+--bot <repo> --driver process`: score 68, 9 of 13 tests passed, compressed
+size 4,459.9 bytes). `makefun check` on the repository passes every check it
+can run here (5 passed, 0 failed); the transcript checks are skipped locally
+and run at submission.
 
 Known limits, measured on the practice set: a few breakouts are flat at the
 snapshot and start rising only afterwards, which nothing in the snapshot
@@ -102,3 +107,14 @@ single missed rank-1 pick costs a lot.
 or, as the grader does, with `/input` and `/output` directories mounted:
 
     python3 main.py
+
+## To submit
+
+This repository is ready to submit as-is (public, MIT licence, main.py at
+the root, 4 files, 4,459.9 bytes compressed), but the competition requires
+sealed recordings of the build sessions for prize eligibility: an entry
+submitted without one is ranked but takes no prize. To make a
+prize-eligible entry, rebuild it in a fresh session under `makefun record`
+(started from inside the unpacked kit before the agent writes any code),
+then submit with the recording id before the deadline, 2026-12-07 04:00
+Beijing time.

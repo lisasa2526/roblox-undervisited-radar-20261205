@@ -247,12 +247,16 @@ def main(argv):
         else:
             _run_one(src, dst or (os.path.splitext(src)[0] + ".out"))
         return 0
-    if os.path.isdir("/input"):
-        os.makedirs("/output", exist_ok=True)
-        for name in sorted(os.listdir("/input")):
+    # The grader mounts the case at /input and takes the answer from
+    # /output; the process driver stands in for those mounts with env vars.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    if os.path.isdir(in_dir):
+        os.makedirs(out_dir, exist_ok=True)
+        for name in sorted(os.listdir(in_dir)):
             if name.endswith(".in"):
-                _run_one(os.path.join("/input", name),
-                         os.path.join("/output", name[:-3] + ".out"))
+                _run_one(os.path.join(in_dir, name),
+                         os.path.join(out_dir, name[:-3] + ".out"))
         return 0
     snap = json.load(sys.stdin)
     sys.stdout.write(json.dumps({"ranked": predict(snap)}) + "\n")

@@ -13,16 +13,22 @@ Method (fitted on the 12 public practice snapshots, 2,325 eligible games):
     observed daily level times an expected multiplier that depends on the
     slope of their observed days (rising launches keep growing, fading
     launches collapse);
-  - a class-weighted logistic regression over 13 trajectory features
+  - a class-weighted logistic regression over 14 trajectory features
     (extrapolated future/need ratio, recent level, growth ratios, momentum,
-    favorites share, session length, age, new-launch flags, spike flag)
-    gives each game a breakout probability;
+    favorites share, session length, age, new-launch flags, spike flag,
+    largest abrupt single-day jump) gives each game a breakout probability;
   - the platform regime is read off the median second-half/first-half
     growth of established games: below 0.90 the week is a no-breakout week
     and the answer is an empty list; otherwise the expected breakout count
     (3 quiet / 6 normal / 14 viral) feeds an expected-DCG rule that picks
     the prefix length maximising expected score, so quiet weeks get short
     lists and viral weeks get the full 10.
+
+Input/output: the grader mounts one case at /input/<id>.in and takes the
+answer from /output/<id>.out (the process driver stands in for those mounts
+with MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR, which are honoured too); with
+file or directory arguments the program works on those instead; with no
+arguments it reads one snapshot from stdin and writes the answer to stdout.
 
 Stdlib only, deterministic (ties broken by game id), no network, no random
 numbers. Fitted weights live in model.json next to this file; if it is
